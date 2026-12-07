@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Thank You | Digital Saturn</title>
+  <style>
+    :root {
+      --gold: #a98558;
+      --gold-light: #c49a68;
+      --panel: #171717;
+      --page: #080808;
+      --muted: #929292;
+      --line: #77736e;
+      --white: #f5f5f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      background: linear-gradient(to bottom, #000 0 34%, #191919 34% 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 0 24px 48px;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 420px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, #fff 0 4px, transparent 4.8px),
+        radial-gradient(circle, #fff 0 4px, transparent 4.8px),
+        radial-gradient(circle, #fff 0 4px, transparent 4.8px),
+        radial-gradient(circle, #fff 0 4px, transparent 4.8px),
+        radial-gradient(circle, #fff 0 4px, transparent 4.8px);
+      background-size: 263px 183px, 337px 211px, 191px 157px, 419px 239px, 293px 257px;
+      background-position: 14px 18px, 81px 66px, 38px 103px, 157px 29px, 218px 141px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1120px);
+      margin: 310px auto 0;
+    }
+
+    .main-card {
+      position: relative;
+      background: var(--panel);
+      border: 5px solid var(--gold);
+      border-bottom-color: #aaa;
+      border-radius: 40px;
+      padding: 150px 56px 44px;
+      text-align: center;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.025) inset;
+    }
+
+    .brand-logo {
+      position: absolute;
+      width: 330px;
+      height: 270px;
+      object-fit: contain;
+      top: -145px;
+      left: 50%;
+      transform: translateX(-50%);
+      /* Replace the placeholder source with your logo URL. */
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: "Courier New", monospace;
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand-name span { color: var(--gold); }
+
+    .thanks {
+      color: var(--muted);
+      font-size: 21px;
+      margin: 24px 0 32px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      border: 0;
+      margin: 0 0 48px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 30px;
+      align-items: center;
+      max-width: 760px;
+      margin: 0 auto 36px;
+      text-align: left;
+    }
+
+    .product-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 50%;
+      /* Replace the placeholder source with your Dione logo URL. */
+    }
+
+    .product h2 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .product p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .features {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      border: 3px solid #aaa;
+      border-radius: 15px;
+      padding: 8px 20px;
+      text-align: left;
+    }
+
+    .feature {
+      min-height: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #777;
+    }
+
+    .feature:last-child { border-bottom: 0; }
+
+    .feature h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px 14px;
+      width: min(100%, 920px);
+      margin: 34px auto 0;
+      padding: 0 10px;
+      text-align: left;
+      font-size: 18px;
+    }
+
+    .links strong { font-weight: 700; }
+
+    .links a {
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .links a:hover {
+      color: #e0bd91;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 0 14px 32px;
+        background: linear-gradient(to bottom, #000 0 280px, #191919 280px 100%);
+      }
+
+      .stars { height: 300px; }
+
+      .page { margin-top: 220px; }
+
+      .main-card {
+        border-width: 3px;
+        border-radius: 26px;
+        padding: 112px 18px 28px;
+      }
+
+      .brand-logo {
+        width: 230px;
+        height: 190px;
+        top: -105px;
+      }
+
+      .thanks { font-size: 17px; margin: 17px 0 26px; }
+      .gold-divider { margin-bottom: 32px; }
+
+      .product {
+        grid-template-columns: 86px 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .product-logo { width: 86px; height: 86px; }
+      .product h2 { font-size: 23px; }
+      .product p { font-size: 15px; }
+
+      .features { padding: 5px 10px; border-width: 2px; }
+      .feature {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 12px 8px;
+      }
+      .feature h3 { font-size: 16px; }
+      .feature p { font-size: 14px; text-align: left; }
+
+      .links {
+        grid-template-columns: 112px 1fr;
+        gap: 14px 10px;
+        font-size: 15px;
+        padding: 0 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="main-card" aria-label="Thank you for choosing Digital Saturn">
+      <!-- Add your main Digital Saturn logo URL to the src attribute below. -->
+      <img class="brand-logo" src="C:\Users\LENOVO\Desktop\1x\aaa.png" alt="Digital Saturn logo">
+
+      <h1 class="brand-name">DIGITAL <span>SATURN</span></h1>
+      <p class="thanks">Thank you for choosing us.</p>
+
+      <hr class="gold-divider">
+
+      <section class="product" aria-labelledby="product-title">
+        <!-- Add your Dione logo URL to the src attribute below. -->
+        <img class="product-logo" src="C:\Users\LENOVO\Desktop\1x\dione.png" alt="Dione Platform logo">
+        <div>
+          <h2 id="product-title">Dione Platform</h2>
+          <p>A gaming platform developed by the Digital Saturn team. A window into the future.</p>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Dione Platform features">
+        <div class="feature">
+          <h3>Professional Game Scanner</h3>
+          <p>Find all your games in a heartbeat.</p>
+        </div>
+        <div class="feature">
+          <h3>Smart Modes</h3>
+          <p>Configure DNS, launch apps, and more — automatically.</p>
+        </div>
+        <div class="feature">
+          <h3>Hardware Information</h3>
+          <p>Get detailed information about your computer's hardware.</p>
+        </div>
+        <div class="feature">
+          <h3>Performance Optimization</h3>
+          <p>Optimized to deliver a smoother Windows experience.</p>
+        </div>
+        <div class="feature">
+          <h3>Support</h3>
+          <p>Have a question? We're here to help.</p>
+        </div>
+      </section>
+    </section>
+
+    <nav class="links" aria-label="Helpful links">
+      <strong>How does it work?</strong>
+      <a href="#">Dione Tutorial</a>
+
+      <strong>Who are we?</strong>
+      <a href="#">About Digital Saturn</a>
+
+      <strong>Need help?</strong>
+      <a href="#">Contact Us</a>
+    </nav>
+  </main>
+</body>
+</html>
