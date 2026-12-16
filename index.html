@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070605">
+
+    <title>Digital Saturn — Independent software studio</title>
+    <meta name="description" content="Digital Saturn is an independent software studio building Dione, a local-first game library for Windows. Three builders, one direction, no inflated promises.">
+    <meta property="og:title" content="Digital Saturn — Independent software studio">
+    <meta property="og:description" content="We build Dione: a calmer, local-first home for PC games. Meet the team and follow the build.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/dione/screenshot-01.png">
+
+    <link rel="icon" href="./assets/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./style/style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-content">
+            <img src="./assets/Logo.png" alt="">
+            <div class="loader-ring"></div>
+        </div>
+    </div>
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="background-overlay" aria-hidden="true"></div>
+
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+
+            <a href="#home" class="brand">
+                <img src="./assets/Logo.png" alt="Digital Saturn logo">
+                DIGITAL SATURN<span>.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#work">Work</a>
+                <a href="#principles">Principles</a>
+                <a href="#team">Team</a>
+                <a href="#contact">Contact</a>
+                <a href="DionePlatform.html" class="nav-cta">Dione <span>↗</span></a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main id="main">
+
+        <!-- ============================================================
+             Hero
+        ============================================================= -->
+        <header id="home" class="hero">
+            <div class="container">
+
+                <div class="hero-grid">
+
+                    <div class="hero-copy">
+                        <span class="chip">
+                            <span class="dot"></span>
+                            Independent studio · Est. 2026
+                        </span>
+
+                        <h1>
+                            Independent minds.<br>
+                            <span class="grad-text">Original software.</span>
+                        </h1>
+
+                        <p class="hero-lead">
+                            We are Digital Saturn: three builders crafting careful software
+                            with a long attention span. No inflated promises.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="DionePlatform.html" class="btn btn-primary">
+                                Explore Dione <span>↗</span>
+                            </a>
+                            <a href="#principles" class="btn btn-ghost">
+                                How we build
+                            </a>
+                        </div>
+
+                        <ul class="hero-facts">
+                            <li><strong>03</strong><span>Builders</span></li>
+                            <li><strong>01</strong><span>Flagship product</span></li>
+                            <li><strong>2026</strong><span>Founded</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-window">
+                            <div class="app-bar" aria-hidden="true">
+                                <i></i><i></i><i></i>
+                                <span class="app-title">Dione Platform / Home</span>
+                            </div>
+                            <img src="./assets/dione/screenshot-01.png"
+                                 alt="Dione Platform home screen with the last played game, recent games and library shortcuts">
+                        </div>
+
+                        <span class="float-chip chip-a">Evidence-based detection</span>
+                        <span class="float-chip chip-b">Local-first by default</span>
+                    </div>
+
+                </div>
+
+                <div class="hero-scroll">
+                    Scroll to explore
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ============================================================
+             Meta strip
+        ============================================================= -->
+        <div class="meta-strip" aria-label="Studio facts">
+            <ul class="meta-track container">
+                <li>Windows 10 / 11</li>
+                <li>Current build</li>
+                <li>Local-first</li>
+                <li>Available now</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================
+             About
+        ============================================================= -->
+        <section id="about" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <span class="eyebrow">01 / Who we are</span>
+                    <h2>A small studio with a long attention span.</h2>
+                    <p>
+                        Digital Saturn began in 2026 with a simple frustration:
+                        a PC game collection should not be scattered across folders,
+                        launchers and shortcuts.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-copy reveal">
+                        <p class="lead">
+                            We are three people who like hard problems and quiet interfaces.
+                        </p>
+
+                        <p>
+                            We build tools that bring scattered PC game collections into
+                            one clear place. Our work starts with care for details and
+                            grows from real use, not loud claims.
+                        </p>
+
+                        <p>
+                            We work in small, careful steps. We write down what works,
+                            what does not, and what we have not built yet. Honesty is
+                            part of how we build.
+                        </p>
+
+                        <p>
+                            We are independent, self-directed and in no hurry to ship
+                            something we cannot stand behind.
+                        </p>
+                    </div>
+
+                    <figure class="quote-card reveal">
+                        <blockquote>
+                            If we cannot stand behind it, we do not ship it.
+                        </blockquote>
+                        <figcaption>A working rule, not a slogan</figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Expertise
+        ============================================================= -->
+        <section id="expertise" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <span class="eyebrow">02 / What we do</span>
+                    <h2>Three disciplines, one table.</h2>
+                    <p>
+                        We keep the team small so the people who design the product
+                        are the same people who build it.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card reveal">
+                        <span class="num">01</span>
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 5.5h16v10H4z"></path>
+                                <path d="M9 19h6M12 15.5V19"></path>
+                                <path d="M8.5 9l-2 2 2 2M15.5 9l2 2-2 2"></path>
+                            </svg>
+                        </div>
+                        <h3>Desktop engineering</h3>
+                        <p>
+                            Windows software made for real libraries: messy folders,
+                            odd installers and performance that holds up outside a
+                            demo.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Windows</span>
+                            <span class="tag">Desktop</span>
+                            <span class="tag">Performance</span>
+                        </div>
+                    </article>
+
+                    <article class="info-card reveal">
+                        <span class="num">02</span>
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3.5" y="4.5" width="17" height="13" rx="2"></rect>
+                                <path d="M3.5 8.5h17M7 6.5h.01M9.5 6.5h.01"></path>
+                                <path d="M9 21l1.6-3.5h2.8L15 21"></path>
+                            </svg>
+                        </div>
+                        <h3>Product &amp; interface</h3>
+                        <p>
+                            Dark, quiet interfaces that turn a messy setup into one
+                            clear decision. Designed and built in the same room, with
+                            no hand-off lost in between.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">UI</span>
+                            <span class="tag">UX</span>
+                            <span class="tag">Prototyping</span>
+                        </div>
+                    </article>
+
+                    <article class="info-card reveal">
+                        <span class="num">03</span>
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3.2"></circle>
+                                <path d="M12 3.5c4.7 0 8.5 3.8 8.5 8.5"></path>
+                                <path d="M12 20.5c-4.7 0-8.5-3.8-8.5-8.5"></path>
+                                <path d="M18.5 8.2l2-2.7M5.5 15.8l-2 2.7"></path>
+                            </svg>
+                        </div>
+                        <h3>Applied research</h3>
+                        <p>
+                            Game detection, artwork matching and local automation.
+                            Curious by default, careful by design, and always
+                            reversible.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Detection</span>
+                            <span class="tag">Artwork</span>
+                            <span class="tag">Automation</span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Work / flagship
+        ============================================================= -->
+        <section id="work" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <span class="eyebrow">03 / What we built</span>
+                    <h2>Built by Digital Saturn.</h2>
+                    <p>
+                        Our first release is ready today, shaped by three builders who care about
+                        clear tools and honest craft. It helps you keep a PC game library in one
+                        place, on your computer.
+                    </p>
+                </div>
+
+                <div class="flagship-grid">
+
+                    <article class="project-card reveal">
+                        <div class="project-media">
+                            <img src="./assets/dione/screenshot-02.png"
+                                 alt="Dione Platform library showing game covers, playtime and play buttons">
+                            <div class="project-flags">
+                                <span class="project-id">DS — 001</span>
+                                <span class="status live">Available now</span>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <h3>Dione Platform</h3>
+                            <p>
+                                Our first desktop app for Windows: a clear library and launcher
+                                with evidence-based detection, artwork and playtime, plus
+                                setup modes you can undo.
+                            </p>
+
+                            <ul class="feature-list">
+                                <li><span class="check">✓</span> Evidence-based game detection</li>
+                                <li><span class="check">✓</span> Metadata, covers and playtime in one library</li>
+                                <li><span class="check">✓</span> Reversible modes for DNS, power and apps</li>
+                            </ul>
+
+                            <div class="project-footer">
+                                <div class="tag-row">
+                                    <span class="tag">Windows</span>
+                                    <span class="tag">Library</span>
+                                    <span class="tag">Launcher</span>
+                                </div>
+                                <a href="DionePlatform.html" class="text-link">
+                                    Open the product page <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="side-panel reveal">
+                        <h3>Available now</h3>
+                        <p class="side-sub">What you get when you install Dione today.</p>
+
+                        <ul class="status-list">
+                            <li>
+                                <span>Smart game detection</span>
+                                <span class="status live">Included</span>
+                            </li>
+                            <li>
+                                <span>Library &amp; artwork</span>
+                                <span class="status live">Included</span>
+                            </li>
+                            <li>
+                                <span>One-click play</span>
+                                <span class="status live">Included</span>
+                            </li>
+                            <li>
+                                <span>Reversible modes</span>
+                                <span class="status live">Included</span>
+                            </li>
+                        </ul>
+
+                        <p class="side-note">
+                            Windows 10 and 11. No account needed. Your library stays
+                            on your PC.
+                        </p>
+
+                        <a href="download.html" class="btn btn-primary side-download">
+                            Download Dione <span>↗</span>
+                        </a>
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Principles
+        ============================================================= -->
+        <section id="principles" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <span class="eyebrow">04 / How we work</span>
+                    <h2>The rules we do not bend.</h2>
+                    <p>
+                        These are not brand values on a wall. They are the decisions
+                        that keep the product honest when deadlines get loud.
+                    </p>
+                </div>
+
+                <div class="principles-grid">
+
+                    <article class="principle reveal">
+                        <span class="index">01</span>
+                        <h3>Evidence over guesses</h3>
+                        <p>
+                            Dione records why it thinks a file is a game. A score
+                            without a reason is just a guess with better typography.
+                        </p>
+                    </article>
+
+                    <article class="principle reveal">
+                        <span class="index">02</span>
+                        <h3>Local-first by default</h3>
+                        <p>
+                            Your library lives on your PC. Nothing leaves it without
+                            a clear decision from you. Online metadata is an option,
+                            not a requirement.
+                        </p>
+                    </article>
+
+                    <article class="principle reveal">
+                        <span class="index">03</span>
+                        <h3>Reversible by design</h3>
+                        <p>
+                            When a mode changes DNS, power or processes, it puts
+                            everything back. Even if the app closes before the game.
+                        </p>
+                    </article>
+
+                    <article class="principle reveal">
+                        <span class="index">04</span>
+                        <h3>Plain truth</h3>
+                        <p>
+                            No 100% detection claims. No FPS magic. If something is
+                            not checked, we say so. Especially then.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Team
+        ============================================================= -->
+        <section id="team" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <span class="eyebrow">05 / The people</span>
+                    <h2>Three people. One direction.</h2>
+                    <p>
+                        Different roles, same standard: build it properly or do not
+                        ship it. We are small by choice, so decisions stay close to
+                        the people who make them.
+                    </p>
+                </div>
+
+                <div class="team-grid">
+
+                    <article class="team-card reveal">
+                        <div class="avatar" aria-hidden="true">AS</div>
+                        <h3>Amirali Sarshar</h3>
+                        <span class="team-role">UI / UX &amp; Development</span>
+                        <p>
+                            Shapes how Dione looks, feels and flows, from the first
+                            wireframe to the last pixel.
+                        </p>
+                    </article>
+
+                    <article class="team-card reveal">
+                        <div class="avatar" aria-hidden="true">MB</div>
+                        <h3>Mohammad Hossein Babaei</h3>
+                        <span class="team-role">Backend &amp; Development</span>
+                        <p>
+                            Builds the detection engine and the systems that keep a
+                            real library fast, predictable and recoverable.
+                        </p>
+                    </article>
+
+                    <article class="team-card reveal">
+                        <div class="avatar" aria-hidden="true">MK</div>
+                        <h3>Mahyar Keshavarz</h3>
+                        <span class="team-role">CEO &amp; Marketing</span>
+                        <p>
+                            Keeps the product, the story and the team pointed at the
+                            same horizon. Usually the first to ask “would a player
+                            actually use this?”
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="team-note reveal">
+                    A person on the team reads every message. No ticket system, no bot loop.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+             Contact
+        ============================================================= -->
+        <section id="contact" class="section">
+            <div class="container">
+
+                <div class="contact-panel reveal">
+
+                    <div class="contact-copy">
+                        <span class="eyebrow">06 / Get in touch</span>
+                        <h2>Have something in mind?</h2>
+                        <p>
+                            A question, a bug, or a game we should check against?
+                            Write to us. Tell us what your library looks like and we
+                            will answer as people, not as a ticket number.
+                        </p>
+                    </div>
+
+                    <div class="contact-actions">
+
+                        <a class="contact-row"
+                           href="mailto:officialdigitalsaturn@gmail.com?subject=Hello%20Digital%20Saturn">
+                            <span class="contact-icon" aria-hidden="true">✉</span>
+                            <span class="contact-text">
+                                <strong>Email the team</strong>
+                                <small>officialdigitalsaturn@gmail.com</small>
+                            </span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a class="contact-row"
+                           href="https://www.instagram.com/digitalsaturn_official?fqnt=bjRtdW16M2o0YjJr"
+                           target="_blank" rel="noopener">
+                            <span class="contact-icon" aria-hidden="true">◎</span>
+                            <span class="contact-text">
+                                <strong>Instagram</strong>
+                                <small>Visual notes and build updates</small>
+                            </span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a class="contact-row"
+                           href="https://t.me/DigitalSaturn"
+                           target="_blank" rel="noopener">
+                            <span class="contact-icon" aria-hidden="true">➤</span>
+                            <span class="contact-text">
+                                <strong>Telegram</strong>
+                                <small>Short updates from the studio</small>
+                            </span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================
+         Footer
+    ================================================================= -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-about">
+                    <a href="#home" class="footer-brand">
+                        <img src="./assets/Logo.png" alt="Digital Saturn logo">
+                        DIGITAL SATURN<span>.</span>
+                    </a>
+                    <p>
+                        Independent minds. Original ideas. Software that earns its
+                        place on your desktop.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="#about">About us</a>
+                    <a href="#expertise">Expertise</a>
+                    <a href="#work">Our work</a>
+                    <a href="#team">The team</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="DionePlatform.html">Dione Platform</a>
+                    <a href="download.html">Download Dione</a>
+                    <a href="DionePlatform.html#status">What is included</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Digital Saturn. All rights reserved.</span>
+                <span>Designed and engineered in-house.</span>
+                <a href="#home">Back to the beginning ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
