@@ -2833,3 +2833,105 @@ p {
         transform: none;
     }
 }
+
+
+
+/* ==========================================================================
+   DIONE DOWNLOAD FORM
+   ========================================================================== */
+
+.dl-form {
+    display: grid;
+    gap: 22px;
+}
+
+.dl-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.dl-field label {
+    color: var(--bronze-3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.dl-field input,
+.dl-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: rgba(7, 6, 5, 0.65);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 200ms ease,
+                background 200ms ease,
+                box-shadow 200ms ease;
+}
+
+.dl-field input {
+    min-height: 50px;
+}
+
+.dl-field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.dl-field input::placeholder,
+.dl-field textarea::placeholder {
+    color: var(--dim);
+    opacity: 1;
+}
+
+.dl-field input:hover,
+.dl-field textarea:hover {
+    border-color: rgba(226, 185, 128, 0.55);
+}
+
+.dl-field input:focus,
+.dl-field textarea:focus {
+    border-color: var(--bronze-2);
+    background: rgba(176, 124, 70, 0.045);
+    box-shadow: 0 0 0 3px rgba(176, 124, 70, 0.10);
+}
+
+.dl-field input:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.dl-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dl-submit {
+    width: 100%;
+    margin-top: 4px;
+}
+
+@media (max-width: 680px) {
+    .dl-field-row {
+        grid-template-columns: 1fr;
+    }
+}
