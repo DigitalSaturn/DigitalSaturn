@@ -1,7 +1,7 @@
 
 const WORKER_URL = "https://ds-form-api.officialdigitalsaturn.workers.dev";
 
-const form = document.getElementById("submissionForm");
+const form = document.getElementById("contactForm");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
