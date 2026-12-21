@@ -11,7 +11,7 @@ const GITHUB_CONFIG = {
 
     branch: "main",
 
-    token: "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",
+    token: "",
 
     filePath: "database/submissions.json"
 
