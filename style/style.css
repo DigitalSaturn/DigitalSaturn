@@ -2935,3 +2935,7 @@ p {
         grid-template-columns: 1fr;
     }
 }
+
+body {
+    outline: 5px solid red !important;
+}
