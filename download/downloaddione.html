@@ -1,47 +1,392 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DS Form</title>
+    <meta name="theme-color" content="#070605">
+
+    <title>Download Dione — Digital Saturn</title>
+    <meta name="description" content="Tell us a little about you and unlock the Dione download link for Windows. 127 MB, Windows 10 and 11.">
+    <meta property="og:title" content="Download Dione — Digital Saturn">
+    <meta property="og:description" content="Submit the form and get the Dione download link for Windows 10 and 11.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="../assets/dione/screenshot-01.png">
+
+    <link rel="icon" href="../assets/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../style/style.css">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
+
 <body>
 
-    <h2>Contact Form</h2>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <form id="contactForm">
-
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" required>
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-content">
+            <img src="../assets/Logo.png" alt="">
+            <div class="loader-ring"></div>
         </div>
+    </div>
 
-        <br>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="background-overlay" aria-hidden="true"></div>
 
-        <div>
-            <label for="email">Email:</label>
-            <input type="email" id="email" required>
+    <nav class="navbar" id="navbar" aria-label="Download navigation">
+        <div class="nav-inner">
+
+            <a href="../index.html" class="brand">
+                <img src="../assets/Logo.png" alt="Digital Saturn logo">
+                DIGITAL SATURN<span>.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../DionePlatform.html">Overview</a>
+                <a href="../DionePlatform.html#capabilities">Capabilities</a>
+                <a href="../DionePlatform.html#screenshots">Screenshots</a>
+                <a href="../DionePlatform.html#status">Status</a>
+                <a href="../DionePlatform.html" class="nav-cta">Product page <span>↗</span></a>
+            </div>
+
         </div>
+    </nav>
 
-        <br>
+    <main id="main">
 
-        <div>
-            <label for="message">Message:</label>
-            <textarea id="message" required></textarea>
+        <!-- ============================================================
+             Download hero
+        ============================================================= -->
+        <header class="download-hero form-hero">
+            <div class="container">
+
+                <a class="download-back" href="../DionePlatform.html">← Back to Dione</a>
+
+                <span class="chip">
+                    <span class="dot"></span>
+                    Available now · Windows 10 / 11
+                </span>
+
+                <h1>
+                    Get <span class="grad-text">Dione.</span>
+                </h1>
+
+                <p class="download-lead">
+                    Fill in the form below and the download link appears right here
+                    on this page. Your operating system is detected automatically,
+                    so we know what you are running before we reply.
+                </p>
+
+                <div class="download-meta">
+                    <span class="status live">Current build</span>
+                    <span class="status">127 MB · RAR</span>
+                    <span class="status">Instant download link</span>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ============================================================
+             Form, download link, build details, socials
+        ============================================================= -->
+        <section class="dl-section" aria-label="Dione download">
+            <div class="container">
+
+                <div class="dl-layout">
+
+                    <div class="dl-main">
+
+                        <!-- Form card (backend-connected: ids stay the same) -->
+                        <article class="dl-card dl-form-card reveal" id="formCard">
+                            <div class="download-card-head">
+                                <div class="icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 3.5v11.5"></path>
+                                        <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+                                        <path d="M5 19.5h14"></path>
+                                    </svg>
+                                </div>
+                                <span class="download-tag">Step 01 · Your details</span>
+                            </div>
+
+                            <h2>Unlock your download.</h2>
+                            <p class="dl-card-lead">
+                                Fill in the form and the download link appears right
+                                here. No inbox refresh needed.
+                            </p>
+
+                            <form id="contactForm" class="dl-form">
+
+                                <div class="dl-field-row">
+                                    <div class="dl-field">
+                                        <label for="name">Name</label>
+                                        <input type="text"
+                                               id="name"
+                                               name="name"
+                                               placeholder="Your name"
+                                               autocomplete="name"
+                                               required>
+                                    </div>
+
+                                    <div class="dl-field">
+                                        <label for="email">Email</label>
+                                        <input type="email"
+                                               id="email"
+                                               name="email"
+                                               placeholder="you@example.com"
+                                               autocomplete="email"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="dl-field">
+                                    <div class="dl-label-row">
+                                        <label for="message">Message</label>
+                                        <span class="dl-os-badge" id="osBadge">Detecting your OS…</span>
+                                    </div>
+                                    <textarea id="message"
+                                              name="message"
+                                              rows="4"
+                                              placeholder="Tell us what you think, or anything we should know."
+                                              required></textarea>
+                                    <small class="dl-hint">
+                                        Your operating system is detected automatically
+                                        and attached to this message.
+                                    </small>
+                                </div>
+
+                                <p id="status" class="dl-status" role="status" aria-live="polite"></p>
+
+                                <button type="submit" id="submitBtn" class="btn btn-primary dl-submit">
+                                    Submit &amp; get download link <span>↗</span>
+                                </button>
+
+                            </form>
+                        </article>
+
+                        <!-- Success card: hidden until the backend confirms -->
+                        <article class="dl-card dl-success-card" id="downloadReady" hidden>
+                            <div class="download-card-head">
+                                <div class="icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+                                    </svg>
+                                </div>
+                                <span class="download-tag">Step 02 · Your download</span>
+                            </div>
+
+                            <h2 id="successHeading" tabindex="-1">You're all set. Grab Dione.</h2>
+                            <p class="dl-card-lead">
+                                Thanks, <strong id="successName">there</strong>. Your details
+                                were saved and your download is ready.
+                            </p>
+
+                            <div class="dl-download-box">
+                                <!-- ============================================================
+                                     DOWNLOAD LINK
+                                     Replace https://www.google.com below with your
+                                     Dione .rar download link when it is ready.
+                                ============================================================ -->
+                                <a class="btn btn-primary dl-download-btn"
+                                   id="downloadLink"
+                                   href="https://www.google.com"
+                                   target="_blank"
+                                   rel="noopener">
+                                    Download Dione for Windows <span>↓</span>
+                                </a>
+                                <span class="dl-download-meta">RAR archive · 127 MB · Windows 10 / 11</span>
+                            </div>
+
+                            <p class="dl-hint">
+                                Extract the archive and run the installer. If anything is
+                                unclear, message us on Telegram and a real person answers.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <!-- Build details + socials -->
+                    <aside class="dl-side" aria-label="Dione download details">
+
+                        <section class="dl-card dl-side-card reveal">
+                            <div class="download-card-head">
+                                <div class="icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5V8z"></path>
+                                        <path d="M4 8l8 4.5L20 8"></path>
+                                        <path d="M12 12.5V20.5"></path>
+                                    </svg>
+                                </div>
+                                <span class="download-tag">Build details</span>
+                            </div>
+
+                            <h3>Dione for Windows</h3>
+
+                            <dl class="dl-specs">
+                                <div>
+                                    <dt>Size</dt>
+                                    <dd>127 MB</dd>
+                                </div>
+                                <div>
+                                    <dt>Operating system</dt>
+                                    <dd>Windows 10 / 11</dd>
+                                </div>
+                                <div>
+                                    <dt>Format</dt>
+                                    <dd>RAR archive</dd>
+                                </div>
+                                <div>
+                                    <dt>Build</dt>
+                                    <dd>Current build</dd>
+                                </div>
+                            </dl>
+                        </section>
+
+                        <section class="dl-card dl-side-card dl-social-card reveal" aria-labelledby="socialTitle">
+                            <div class="download-card-head">
+                                <div class="icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.6-4A8.5 8.5 0 1 1 20.5 11.5z"></path>
+                                        <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path>
+                                    </svg>
+                                </div>
+                                <span class="download-tag">Social</span>
+                            </div>
+
+                            <h3 id="socialTitle">Follow the studio.</h3>
+                            <p class="dl-side-lead">
+                                Updates, builds and the occasional behind-the-scenes note.
+                            </p>
+
+                            <div class="dl-social-list">
+
+                                <a class="contact-row"
+                                   href="https://t.me/DigitalSaturn_Official"
+                                   target="_blank" rel="noopener">
+                                    <span class="contact-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M21 3.5L10.5 14"></path>
+                                            <path d="M21 3.5l-6.5 17-3.5-6.5-6.5-3.5z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="contact-text">
+                                        <strong>Telegram</strong>
+                                        <small>@DigitalSaturn_Official</small>
+                                    </span>
+                                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                                </a>
+
+                                <a class="contact-row"
+                                   href="https://www.instagram.com/digitalsaturn_official?fqnt=bjRtdW16M2o0YjJr"
+                                   target="_blank" rel="noopener">
+                                    <span class="contact-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                                            <circle cx="12" cy="12" r="4"></circle>
+                                            <path d="M17.2 6.8h.01"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="contact-text">
+                                        <strong>Instagram</strong>
+                                        <small>@digitalsaturn_official</small>
+                                    </span>
+                                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                                </a>
+
+                                <a class="contact-row"
+                                   href="mailto:officialdigitalsaturn@gmail.com?subject=Hello%20Digital%20Saturn">
+                                    <span class="contact-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="3.5" y="5" width="17" height="14" rx="2"></rect>
+                                            <path d="M4 7l8 6 8-6"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="contact-text">
+                                        <strong>Email</strong>
+                                        <small>officialdigitalsaturn@gmail.com</small>
+                                    </span>
+                                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                                </a>
+
+                            </div>
+                        </section>
+
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================
+         Footer
+    ================================================================= -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-about">
+                    <a href="../index.html" class="footer-brand">
+                        <img src="../assets/Logo.png" alt="Digital Saturn logo">
+                        DIGITAL SATURN<span>.</span>
+                    </a>
+                    <p>
+                        Dione is built by Digital Saturn, an independent software
+                        studio focused on calm, local-first desktop tools.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="../DionePlatform.html">Overview</a>
+                    <a href="../DionePlatform.html#capabilities">Capabilities</a>
+                    <a href="../DionePlatform.html#screenshots">Screenshots</a>
+                    <a href="downloaddione.html">Download Dione</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Studio</h4>
+                    <a href="../index.html">Digital Saturn</a>
+                    <a href="../index.html#team">The team</a>
+                    <a href="../index.html#principles">Principles</a>
+                    <a href="mailto:officialdigitalsaturn@gmail.com">Email</a>
+                    <a href="https://t.me/DigitalSaturn" target="_blank" rel="noopener">Telegram</a>
+                    <a href="https://www.instagram.com/digitalsaturn_official?fqnt=bjRtdW16M2o0YjJr"
+                       target="_blank" rel="noopener">Instagram</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Digital Saturn. All rights reserved.</span>
+                <span>Dione Platform · Available now</span>
+                <a href="#main">Back to the beginning ↑</a>
+            </div>
+
         </div>
+    </footer>
 
-        <br>
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
 
-        <button type="submit" id="submitBtn">
-            Submit
-        </button>
-
-    </form>
-
-    <p id="status"></p>
-
+    <!-- Shared site behaviour: loader, navigation, starfield, reveal -->
+    <script src="../script.js"></script>
+    <!-- Form behaviour: sends to the Cloudflare Worker and reveals the download link -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
