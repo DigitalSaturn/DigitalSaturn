@@ -1,5 +1,5 @@
 
-const WORKER_URL = "https://ds-form-api.YOUR-SUBDOMAIN.workers.dev";
+const WORKER_URL = "https://ds-form-api.officialdigitalsaturn.workers.dev";
 
 const form = document.getElementById("submissionForm");
 
