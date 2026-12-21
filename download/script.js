@@ -177,9 +177,7 @@ if (!form) {
         } catch (error) {
             console.error("Dione form submission error:", error);
 
-            alert(
-                "Something went wrong while submitting your information. Please try again."
-            );
+            alert(`Submission Error: ${error.message}`);
 
             if (button) {
                 button.disabled = false;
