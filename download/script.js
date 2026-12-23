@@ -1,12 +1,12 @@
 
 /* ==========================================================================
-   Digital Saturn - Dione Platform Download Form
-   Backend: Existing Cloudflare Worker
+   DIGITAL SATURN — DIONE PLATFORM DOWNLOAD FORM
+   Backend: Google Apps Script + Google Sheets
    Contract: { name, email, message } -> { success: true }
    ========================================================================== */
 
-const WORKER_URL =
-    "https://ds-form-api.officialdigitalsaturn.workers.dev/";
+// Replace with your deployed Google Apps Script Web App URL.
+const API_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
 
 const DOWNLOAD_URL =
     "https://github.com/DigitalSaturn/DionePlatform/releases/download/V1.0.0/DigitalSaturn-DionePlatform-1.0.0.rar";
@@ -23,6 +23,7 @@ if (!form) {
 
     function detectOperatingSystem() {
         const ua = navigator.userAgent || "";
+
         const platform =
             navigator.userAgentData?.platform ||
             navigator.platform ||
@@ -92,7 +93,6 @@ if (!form) {
         if (successName)
             successName.textContent = name || "there";
 
-        // Keep the download URL synchronized with the published release.
         if (downloadLink)
             downloadLink.href = DOWNLOAD_URL;
 
@@ -116,7 +116,7 @@ if (!form) {
 
 
     /* ----------------------------------------------------------------------
-       Form submission - original backend contract preserved
+       Form submission — Google Apps Script
        ---------------------------------------------------------------------- */
 
     form.addEventListener("submit", async (event) => {
@@ -131,8 +131,16 @@ if (!form) {
         const messageField = document.getElementById("message");
 
         if (!nameField || !emailField || !messageField) {
-            console.error("Dione form: One or more required fields are missing.");
+            console.error(
+                "Dione form: One or more required fields are missing."
+            );
+
             alert("Form configuration error. Please contact support.");
+            return;
+        }
+
+        if (!API_URL || API_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL") {
+            alert("Database API is not configured.");
             return;
         }
 
@@ -149,35 +157,35 @@ if (!form) {
         };
 
         try {
-            const response = await fetch(WORKER_URL, {
+            const response = await fetch(API_URL, {
                 method: "POST",
+                mode: "no-cors",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "text/plain;charset=UTF-8"
                 },
                 body: JSON.stringify(data)
             });
 
-            let result;
+            /*
+             * no-cors produces an opaque response.
+             * The browser cannot inspect Google's JSON response,
+             * HTTP status, or server-side errors.
+             *
+             * A resolved fetch means the browser completed the request,
+             * NOT that Google Sheets definitely saved the submission.
+             */
 
-            try {
-                result = await response.json();
-            } catch {
-                throw new Error("Invalid response from server.");
-            }
-
-            if (!response.ok || !result || result.success !== true) {
-                throw new Error(
-                    result?.error || "Submission failed."
-                );
-            }
-
-            // Successful submission: reveal the download card.
             showDownload(data.name);
 
         } catch (error) {
-            console.error("Dione form submission error:", error);
+            console.error(
+                "Dione form submission error:",
+                error
+            );
 
-            alert(`Submission Error: ${error.message}`);
+            alert(
+                "Submission Error: Unable to contact the database. Please try again."
+            );
 
             if (button) {
                 button.disabled = false;
@@ -186,4 +194,5 @@ if (!form) {
             }
         }
     });
+
 }
