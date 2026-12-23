@@ -6,7 +6,7 @@
    ========================================================================== */
 
 // Replace with your deployed Google Apps Script Web App URL.
-const API_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+const API_URL = "https://script.google.com/macros/s/AKfycbwcGTn26_nLhf0arhF7Hazg2n-6XyAn6r_Q7PNzxaxpE7HWSMmZoGhSQmHmOIYeCsJz/exec";
 
 const DOWNLOAD_URL =
     "https://github.com/DigitalSaturn/DionePlatform/releases/download/V1.0.0/DigitalSaturn-DionePlatform-1.0.0.rar";
